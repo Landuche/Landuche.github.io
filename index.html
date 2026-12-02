@@ -98,6 +98,19 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:.2s}
   .card:hover{border-color:#3a4552;transform:translateY(-2px)}
   .card.feature{grid-column:1/-1;background:linear-gradient(135deg,#141a21 0%,#111a26 100%);border-color:#22344d}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .shots a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+  .shots img{display:block;width:100%;height:240px;object-fit:cover;object-position:top;transition:.2s}
+  .shots a:hover img{transform:scale(1.02)}
+  @media (max-width:820px){.shots{grid-template-columns:1fr}}
+  .phone{display:flex;justify-content:center}
+  .phone a{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .phone img{display:block;height:320px;width:auto;transition:.2s}
+  .phone a:hover img{transform:scale(1.02)}
+  .card.wide{grid-column:1/-1}
+  .split{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+  .split-info{display:flex;flex-direction:column;gap:14px}
+  @media (max-width:820px){.split{grid-template-columns:1fr}}
   .ctop{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .card h3{font-size:20px;letter-spacing:-.01em}
   .badge{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
@@ -130,6 +143,10 @@
   .sbox h4{font-family:var(--mono);font-size:13px;color:var(--accent);margin-bottom:12px;font-weight:500}
   .sbox .chips{margin-top:0}
   .sbox .chip{color:var(--text);background:#1b222b}
+  .sbox.cloud{grid-column:1/-1}
+  .cloudrow{display:flex;gap:14px;align-items:center}
+  .cloudrow+.cloudrow{margin-top:10px}
+  .cloudrow b{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted);width:34px;flex-shrink:0}
 
   /* about */
   .about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
@@ -185,6 +202,7 @@
         <a href="#sobre" data-i18n="ab.title">Sobre</a>
         <a href="#projetos" data-i18n="nav.projects">Projetos</a>
         <a href="#experiencia" data-i18n="nav.xp">Experiência</a>
+        <a href="#formacao" data-i18n="nav.edu">Formação</a>
         <a href="#stack">Stack</a>
         <a href="#contato" data-i18n="nav.contact">Contato</a>
         <div class="lang" role="group" aria-label="Idioma / Language">
@@ -216,9 +234,9 @@
 
     <div class="pillars">
       <div class="pillar"><b>// backend</b><span data-i18n="pl.1">Microsserviços e APIs em Python e Java</span></div>
-      <div class="pillar"><b>// frontend</b><span data-i18n="pl.f">Interfaces em React e Next.js e apps em React Native, com TypeScript</span></div>
-      <div class="pillar"><b data-i18n="pl.2t">// dados</b><span data-i18n="pl.2">Pipelines no GCP, modelagem e dashboards analíticos</span></div>
-      <div class="pillar"><b data-i18n="pl.3t">// ia</b><span data-i18n="pl.3">Agentes e workflows com LLMs usando LangGraph</span></div>
+      <div class="pillar"><b>// frontend</b><span data-i18n="pl.f">Interfaces em React, Next.js e Angular e apps em React Native, com TypeScript</span></div>
+      <div class="pillar"><b data-i18n="pl.2t">// dados</b><span data-i18n="pl.2">Pipelines, modelagem e dashboards analíticos</span></div>
+      <div class="pillar"><b data-i18n="pl.3t">// ia</b><span data-i18n="pl.3">Agentes com LLMs usando LangGraph e desenvolvimento AI-first</span></div>
     </div>
   </div>
  </div>
@@ -228,7 +246,8 @@
       <div class="reveal">
         <div class="sh"><h2 data-i18n="ab.title">Sobre</h2></div>
         <p data-i18n="ab.1">Sou formado em Análise e Desenvolvimento de Sistemas pela FIAP. Depois de um tempo em outra área, voltei para o desenvolvimento em 2024, primeiro como freelancer e hoje como engenheiro de software na JobHome.</p>
-        <p data-i18n="ab.2">Meu dia a dia é Python, com FastAPI, automação em larga escala e agentes com LangGraph. Em paralelo, venho me aprofundando em Java e Spring Boot. No frontend, trabalho com React, Next.js e React Native.</p>
+        <p data-i18n="ab.2">Meu dia a dia é Python, com FastAPI, automação em larga escala e agentes com LangGraph. Em paralelo, venho me aprofundando em Java e Spring Boot. No frontend, trabalho com React, Next.js, Angular e React Native.</p>
+        <p data-i18n="ab.4">Trabalho no modelo AI-first: escrevo a especificação, delego a implementação a agentes e fico com a arquitetura e a revisão. A IA acelera a entrega, mas todo código que vai para produção eu leio, entendo e testo.</p>
         <p data-i18n="ab.3">Gosto de problemas em que performance, custo e confiabilidade importam ao mesmo tempo.</p>
       </div>
       <div class="facts reveal spot">
@@ -246,18 +265,39 @@
       <div class="grid">
 
         <article class="card feature reveal spot">
+          <div class="ctop"><h3>CarHub</h3><span class="badge">full-stack</span></div>
+          <p data-i18n="p.carhub.desc">Catálogo e comparador de carros com ficha técnica completa, histórico de preço da FIPE e opinião de quem tem o carro. Nasceu de uma necessidade minha: comparar versões de um jeito rápido e com uma interface atual.</p>
+          <div class="shots">
+            <a href="img/carhub-ficha.jpg" target="_blank" rel="noopener"><img src="img/carhub-ficha.jpg" alt="Ficha da versão no CarHub" loading="lazy"></a>
+            <a href="img/carhub-comparativo.jpg" target="_blank" rel="noopener"><img src="img/carhub-comparativo.jpg" alt="Comparativo de versões no CarHub" loading="lazy"></a>
+          </div>
+          <ul>
+            <li data-i18n="p.carhub.1">Comparativo de até 4 versões, com a colocação melhor/pior calculada no backend e métricas como peso/potência e autonomia</li>
+            <li data-i18n="p.carhub.2">Sincronização com a API da FIPE em segundo plano, com retry só em 429/5xx e histórico mês a mês</li>
+            <li data-i18n="p.carhub.3">Testes de integração com Testcontainers e desenvolvimento spec-driven com Claude Code</li>
+          </ul>
+          <div class="chips"><span class="chip">Java 25</span><span class="chip">Spring Boot 4</span><span class="chip">Angular 22</span><span class="chip">PostgreSQL</span><span class="chip">Flyway</span><span class="chip">Testcontainers</span><span class="chip">Docker</span><span class="chip">Spec-driven development</span></div>
+          <a class="clink" href="https://github.com/Landuche/car-hub" target="_blank" rel="noopener">github.com/Landuche/car-hub ↗</a>
+        </article>
+
+        <article class="card wide reveal spot">
           <div class="ctop">
             <h3>Claudinho · Spring Payment AI</h3>
-            <span class="badge wip" data-i18n="badge.wip">em desenvolvimento</span>
+            <span class="badge">full-stack</span>
           </div>
-          <p data-i18n="p.claudinho.desc">App multiplataforma de finanças pessoais com transferências entre contas e um assistente de IA, o Claudinho. Desafio final do bootcamp Java com IA da DIO com o Itaú.</p>
-          <ul>
-            <li data-i18n="p.claudinho.1">Back-end em Spring Boot com notificações em tempo real via Kafka e WebSockets</li>
-            <li data-i18n="p.claudinho.2">App em React Native para iOS e Android</li>
-            <li data-i18n="p.claudinho.3">Assistente de IA integrado às operações da conta</li>
-          </ul>
-          <div class="chips"><span class="chip">Java 25</span><span class="chip">Spring Boot</span><span class="chip">Kafka</span><span class="chip">WebSockets</span><span class="chip">React Native</span><span class="chip">LLM</span></div>
-          <a class="clink" href="https://github.com/Landuche/spring-payment-ai" target="_blank" rel="noopener">github.com/Landuche/spring-payment-ai ↗</a>
+          <div class="split">
+            <div class="phone"><a href="img/claudinho-app.jpg" target="_blank" rel="noopener"><img src="img/claudinho-app.jpg" alt="Tela inicial do app Claudinho" loading="lazy"></a></div>
+            <div class="split-info">
+              <p data-i18n="p.claudinho.desc">App multiplataforma de finanças pessoais com transferências entre contas e um assistente de IA, o Claudinho. Desafio final do bootcamp Java com IA da DIO com o Itaú.</p>
+              <ul>
+                <li data-i18n="p.claudinho.1">Back-end em Spring Boot com notificações em tempo real via Kafka e WebSockets</li>
+                <li data-i18n="p.claudinho.2">App em React Native para iOS e Android</li>
+                <li data-i18n="p.claudinho.3">Assistente de IA integrado às operações da conta</li>
+              </ul>
+              <div class="chips"><span class="chip">Java 25</span><span class="chip">Spring Boot</span><span class="chip">Kafka</span><span class="chip">WebSockets</span><span class="chip">React Native</span><span class="chip">LLM</span></div>
+              <a class="clink" href="https://github.com/Landuche/spring-payment-ai" target="_blank" rel="noopener">github.com/Landuche/spring-payment-ai ↗</a>
+            </div>
+          </div>
         </article>
 
         <article class="card reveal spot">
@@ -284,7 +324,7 @@
           <a class="clink" href="https://github.com/Landuche/Spring-Payment" target="_blank" rel="noopener">github.com/Landuche/Spring-Payment ↗</a>
         </article>
 
-        <article class="card reveal spot" style="grid-column:1/-1">
+        <article class="card wide reveal spot">
           <div class="ctop"><h3>Task Nexus</h3><span class="badge">frontend</span></div>
           <p data-i18n="p.tn.desc">Gerenciador de tarefas com API type-safe de ponta a ponta usando tRPC e Next.js 15.</p>
           <div class="chips"><span class="chip">Next.js 15</span><span class="chip">tRPC</span><span class="chip">TypeScript</span></div>
@@ -327,13 +367,42 @@
         </div>
       </div>
 
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formacao">
+    <div class="wrap">
+      <div class="sh reveal"><h2 data-i18n="nav.edu">Formação</h2></div>
+      <div class="tl"><div class="tl-track"></div><div class="tl-fill"></div>
+
+      <div class="xp reveal">
+        <div class="when">2026</div>
+        <div>
+          <h3><span data-i18n="ed.1.role">Bootcamp Java com IA</span> <small>@ DIO · Itaú</small></h3>
+          <p data-i18n="ed.1.desc">Java, Spring Boot e IA aplicada. Projeto final: o Claudinho, app de finanças pessoais com assistente de IA.</p>
+        </div>
+      </div>
+
+      <div class="xp reveal">
+        <div class="when">2025</div>
+        <div>
+          <h3><span data-i18n="ed.2.role">CS50</span> <small>@ Harvard</small></h3>
+          <ul>
+            <li>CS50x: Introduction to Computer Science</li>
+            <li>CS50W: Web Programming with Python and JavaScript</li>
+            <li>CS50P: Introduction to Programming with Python</li>
+          </ul>
+        </div>
+      </div>
+
       <div class="xp reveal">
         <div class="when">2019 — 2020</div>
         <div>
           <h3><span data-i18n="xp.3.role">Tecnólogo em Análise e Desenvolvimento de Sistemas</span> <small>@ FIAP</small></h3>
           <p data-i18n="xp.3.desc">Ênfase em engenharia de software: Java, C#, UML, padrões de projeto e metodologias ágeis.</p>
         </div>
-      </div>
       </div>
     </div>
   </section>
@@ -342,12 +411,16 @@
     <div class="wrap">
       <div class="sh reveal"><h2>Stack</h2></div>
       <div class="stack">
-        <div class="sbox reveal spot"><h4>// backend</h4><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Django/DRF</span><span class="chip">Flask</span><span class="chip">Asyncio</span><span class="chip">Celery</span><span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">JPA</span><span class="chip">Node.js</span><span class="chip">NestJS</span></div></div>
-        <div class="sbox reveal spot"><h4 data-i18n="st.ai">// ia</h4><div class="chips"><span class="chip">LangGraph</span><span class="chip">Agentic workflows</span><span class="chip">LLMs</span></div></div>
-        <div class="sbox reveal spot"><h4 data-i18n="st.data">// dados</h4><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">BigQuery</span><span class="chip">GCS</span><span class="chip">Pandas</span><span class="chip">Kafka</span></div></div>
-        <div class="sbox reveal spot"><h4>// frontend</h4><div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">React Native</span><span class="chip">Tailwind</span></div></div>
-        <div class="sbox reveal spot"><h4>// devops &amp; cloud</h4><div class="chips"><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">GCP · Cloud Run</span><span class="chip">Nginx</span><span class="chip">GitHub Actions</span><span class="chip">GitLab CI</span></div></div>
-        <div class="sbox reveal spot"><h4 data-i18n="st.qa">// qualidade</h4><div class="chips"><span class="chip">Pytest</span><span class="chip">JUnit 5</span><span class="chip">Mockito</span><span class="chip">Playwright</span><span class="chip">Sentry</span><span class="chip">Prometheus</span><span class="chip">Grafana</span></div></div>
+        <div class="sbox reveal spot"><h4>// backend</h4><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Django/DRF</span><span class="chip">Flask</span><span class="chip">Asyncio</span><span class="chip">Celery</span><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">JPA</span><span class="chip">Node.js</span><span class="chip">NestJS</span></div></div>
+        <div class="sbox reveal spot"><h4 data-i18n="st.ai">// ia</h4><div class="chips"><span class="chip">LangGraph</span><span class="chip">Agentic workflows</span><span class="chip">LLMs</span><span class="chip">OpenAI</span><span class="chip">OpenRouter</span><span class="chip">Claude Code</span><span class="chip">Spec-driven development</span></div></div>
+        <div class="sbox reveal spot"><h4 data-i18n="st.data">// dados</h4><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">BigQuery</span><span class="chip">Pandas</span><span class="chip">Kafka</span></div></div>
+        <div class="sbox reveal spot"><h4>// frontend</h4><div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Angular</span><span class="chip">TypeScript</span><span class="chip">React Native</span><span class="chip">Tailwind</span></div></div>
+        <div class="sbox reveal spot"><h4>// devops</h4><div class="chips"><span class="chip">Docker</span><span class="chip">Nginx</span><span class="chip">GitHub Actions</span><span class="chip">GitLab CI</span></div></div>
+        <div class="sbox reveal spot"><h4 data-i18n="st.qa">// qualidade</h4><div class="chips"><span class="chip">Pytest</span><span class="chip">JUnit</span><span class="chip">Mockito</span><span class="chip">Testcontainers</span><span class="chip">Playwright</span><span class="chip">Sentry</span><span class="chip">Prometheus</span><span class="chip">Grafana</span></div></div>
+        <div class="sbox cloud reveal spot"><h4>// cloud</h4>
+          <div class="cloudrow"><b>AWS</b><div class="chips"><span class="chip">EC2</span><span class="chip">Lambda</span><span class="chip">S3</span><span class="chip">CloudWatch</span><span class="chip">Redshift</span><span class="chip">Bedrock</span></div></div>
+          <div class="cloudrow"><b>GCP</b><div class="chips"><span class="chip">Cloud Run</span><span class="chip">BigQuery</span><span class="chip">Cloud Storage</span><span class="chip">Vertex AI</span><span class="chip">Cloud Logging</span></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -381,12 +454,16 @@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
 <script>
 const EN = {
-  "nav.projects":"Projects","nav.xp":"Experience","nav.contact":"Contact",
+  "nav.projects":"Projects","nav.xp":"Experience","nav.edu":"Education","nav.contact":"Contact",
   "hero.tag":"whoami","hero.role":"Software Engineer.",
   "hero.lead":"Full stack, with backend in <strong>Python and Java</strong> and frontend in <strong>React, Next.js and React Native</strong>. I build everything from microservices and data pipelines to interfaces and <strong>AI</strong> agents, from architecture to pixel.",
   "hero.cta1":"See projects",
-  "pl.1":"Microservices and APIs in Python and Java","pl.f":"Interfaces in React and Next.js and apps in React Native, with TypeScript","pl.2t":"// data","pl.2":"Pipelines on GCP, data modeling and analytics dashboards","pl.3t":"// ai","pl.3":"Agents and LLM workflows with LangGraph",
+  "pl.1":"Microservices and APIs in Python and Java","pl.f":"Interfaces in React, Next.js and Angular and apps in React Native, with TypeScript","pl.2t":"// data","pl.2":"Pipelines, data modeling and analytics dashboards","pl.3t":"// ai","pl.3":"LLM agents with LangGraph and AI-first development",
   "badge.wip":"in progress",
+  "p.carhub.desc":"Car catalog and comparison tool with full spec sheets, FIPE price history and owner reviews. Born from my own need: comparing trims quickly, with a modern interface.",
+  "p.carhub.1":"Side-by-side comparison of up to 4 trims, with best/worst ranking computed in the backend and metrics like weight-to-power and range",
+  "p.carhub.2":"Background sync with the FIPE API, retrying only on 429/5xx, with month-by-month history",
+  "p.carhub.3":"Integration tests with Testcontainers and spec-driven development with Claude Code",
   "p.claudinho.desc":"Cross-platform personal finance app with account transfers and an AI assistant, Claudinho. Final challenge of the Java with AI bootcamp by DIO and Itaú.",
   "p.claudinho.1":"Spring Boot backend with real-time notifications over Kafka and WebSockets",
   "p.claudinho.2":"React Native app for iOS and Android",
@@ -410,11 +487,15 @@ const EN = {
   "xp.2.role":"Software Developer","xp.2.desc":"APIs, microservices, data pipelines and web applications for a range of clients.",
   "xp.2.a":"Full systems in Node.js/TypeScript with NestJS and in Python with Django and Flask",
   "xp.2.b":"CI/CD pipelines on GitLab with automated tests and coverage checks",
+  "ed.1.role":"Java with AI Bootcamp",
+  "ed.1.desc":"Java, Spring Boot and applied AI. Final project: Claudinho, a personal finance app with an AI assistant.",
+  "ed.2.role":"CS50 (online)",
   "xp.3.role":"Associate Degree in Systems Analysis and Development","xp.3.desc":"Software engineering focus: Java, C#, UML, design patterns and agile methods.",
   "st.ai":"// ai","st.data":"// data","st.qa":"// quality",
   "ab.title":"About",
   "ab.1":"I hold a degree in Systems Analysis and Development from FIAP. After some time in another field, I came back to software in 2024, first as a freelancer and now as a software engineer at JobHome.",
-  "ab.2":"Day to day I work with Python: FastAPI, large-scale automation and LangGraph agents. Alongside that, I've been going deep into Java and Spring Boot. On the frontend I work with React, Next.js and React Native.",
+  "ab.2":"Day to day I work with Python: FastAPI, large-scale automation and LangGraph agents. Alongside that, I've been going deep into Java and Spring Boot. On the frontend I work with React, Next.js, Angular and React Native.",
+  "ab.4":"I work AI-first: I write the spec, delegate implementation to agents and own the architecture and the review. AI speeds up delivery, but every line that goes to production I read, understand and test.",
   "ab.3":"I enjoy problems where performance, cost and reliability all matter at once.",
   "f.loc":"location","f.focus":"focus","f.focusv":"Full stack · Data · AI","f.lang":"languages","f.langv":"PT · EN · ES","f.open":"status","f.openv":"open to opportunities",
   "ct.tag":"contact","ct.title":"Let's talk?","ct.desc":"I'm open to opportunities!","ct.copy":"Copy",
@@ -580,8 +661,8 @@ else{
     scrollTrigger:{trigger:n,start:'top 88%',once:true}}));
 
   /* experience timeline draws itself while scrolling */
-  gsap.fromTo('.tl-fill',{scaleY:0},{scaleY:1,ease:'none',
-    scrollTrigger:{trigger:'.tl',start:'top 70%',end:'bottom 55%',scrub:.6}});
+  gsap.utils.toArray('.tl').forEach(tl=>gsap.fromTo(tl.querySelector('.tl-fill'),{scaleY:0},{scaleY:1,ease:'none',
+    scrollTrigger:{trigger:tl,start:'top 70%',end:'bottom 55%',scrub:.6}}));
   gsap.utils.toArray('.tl .xp').forEach(x=>ScrollTrigger.create({trigger:x,start:'top 68%',
     onEnter:()=>x.classList.add('on'),onLeaveBack:()=>x.classList.remove('on')}));
 
@@ -785,7 +866,8 @@ const I={
 
 /* ---------- window contents ---------- */
 const proj={
- claudinho:{t:'Claudinho · Spring Payment AI',s:'Em desenvolvimento',d:'App multiplataforma de finanças pessoais com transferências entre contas e um assistente de IA, o Claudinho. Desafio final do bootcamp Java com IA da DIO com o Itaú.',l:['Back-end em Spring Boot com notificações em tempo real via Kafka e WebSockets','App em React Native para iOS e Android','Assistente de IA integrado às operações da conta'],k:['Java 25','Spring Boot','Kafka','WebSockets','React Native','LLM'],u:'https://github.com/Landuche/spring-payment-ai'},
+ carhub:{t:'CarHub',s:'Full-stack',d:'Catálogo e comparador de carros com ficha técnica completa, histórico de preço da FIPE e opinião de quem tem o carro. Nasceu de uma necessidade minha: comparar versões de um jeito rápido e com uma interface atual.',l:['Comparativo de até 4 versões, com a colocação melhor/pior calculada no backend','Sincronização com a API da FIPE em segundo plano, com retry só em 429/5xx','Testes de integração com Testcontainers e desenvolvimento spec-driven com Claude Code'],k:['Java 25','Spring Boot 4','Angular 22','PostgreSQL','Flyway','Testcontainers','Docker','Spec-driven development'],u:'https://github.com/Landuche/car-hub'},
+ claudinho:{t:'Claudinho · Spring Payment AI',s:'Full-stack',d:'App multiplataforma de finanças pessoais com transferências entre contas e um assistente de IA, o Claudinho. Desafio final do bootcamp Java com IA da DIO com o Itaú.',l:['Back-end em Spring Boot com notificações em tempo real via Kafka e WebSockets','App em React Native para iOS e Android','Assistente de IA integrado às operações da conta'],k:['Java 25','Spring Boot','Kafka','WebSockets','React Native','LLM'],u:'https://github.com/Landuche/spring-payment-ai'},
  marketplace:{t:'Marketplace',s:'Full-stack',d:'Plataforma de e-commerce com fluxos financeiros complexos, estoque em tempo real e validação de dados geográficos.',l:['Concorrência no estoque com select_for_update, cache Redis e Celery','CI/CD no GitHub Actions com testes E2E em Playwright e deploy na AWS','Observabilidade com Sentry, Prometheus e Grafana'],k:['Django REST','React','Redis','Celery','AWS','Playwright'],u:'https://github.com/Landuche/Marketplace'},
  springpay:{t:'Spring Payment',s:'Backend',d:'Aplicação web transacional com cadastro, login, pagamentos via Pix ou limite de crédito e extratos.',l:['Padrões Strategy, Factory e Observer','Locking otimista com @Version','Testes com JUnit 5 e Mockito'],k:['Java 21','Spring Boot','JPA','JUnit 5','Mockito'],u:'https://github.com/Landuche/Spring-Payment'},
  tasknexus:{t:'Task Nexus',s:'Frontend',d:'Gerenciador de tarefas com API type-safe de ponta a ponta usando tRPC e Next.js 15.',l:[],k:['Next.js 15','tRPC','TypeScript'],u:'https://github.com/Landuche/task-nexus'}
@@ -800,7 +882,7 @@ const W={
      <div>
        <p class="k">Sistema:</p><p><b>Daniel Landuche</b><br>Engenheiro de Software<br>Versão 1998</p><br>
        <p class="k">Registrado para:</p><p>Full stack · Dados · IA<br>Osasco, SP · BR</p><br>
-       <p class="k">Computador:</p><p>Processador: Python &amp; Java<br>Placa de vídeo: React &amp; Next.js<br>Coprocessador: LangGraph<br>Memória: 2+ anos em produção<br>Idiomas: PT · EN · ES</p>
+       <p class="k">Computador:</p><p>Processador: Python &amp; Java<br>Placa de vídeo: React, Next.js &amp; Angular<br>Coprocessador: LangGraph<br>Memória: 2+ anos em produção<br>Idiomas: PT · EN · ES</p>
      </div>
    </div>`}),
  sobre:()=>({t:'sobre.txt - Bloco de notas',i:I.note,w:520,h:380,mb:['Arquivo','Editar','Formatar','Exibir','Ajuda'],html:`<div class="xp-note">Oi! Eu sou o Daniel. 👋
@@ -809,12 +891,14 @@ Sou formado em Análise e Desenvolvimento de Sistemas pela FIAP. Depois de um te
 
 Meu dia a dia é Python: FastAPI, automação em larga escala e agentes com LangGraph. Em paralelo, venho me aprofundando em Java e Spring Boot.
 
-No frontend, trabalho com React, Next.js e React Native.
+No frontend, trabalho com React, Next.js, Angular e React Native.
+
+Trabalho no modelo AI-first: escrevo a especificação, delego a implementação a agentes e fico com a arquitetura e a revisão. A IA acelera a entrega, mas todo código que vai para produção eu leio, entendo e testo.
 
 Gosto de problemas em que performance, custo e confiabilidade importam ao mesmo tempo.
 
 P.S.: meu primeiro Windows foi o 98 e cresci no XP. Este modo é uma homenagem. :)</div>`}),
- projetos:()=>({t:'Meus Projetos',i:I.folder,w:640,h:420,mb:['Arquivo','Editar','Exibir','Favoritos','Ferramentas','Ajuda'],status:'4 objeto(s)',html:`
+ projetos:()=>({t:'Meus Projetos',i:I.folder,w:640,h:420,mb:['Arquivo','Editar','Exibir','Favoritos','Ferramentas','Ajuda'],status:Object.keys(proj).length+' objeto(s)',html:`
    <div class="xp-explorer">
      <div class="xp-side">
        <div class="xp-sbox"><b>Tarefas de projeto</b><div>Dê um clique duplo em um projeto para ver os detalhes.</div></div>
@@ -827,6 +911,10 @@ P.S.: meu primeiro Windows foi o 98 e cresci no XP. Este modo é uma homenagem. 
    <ul><li>Arquitetura e sustentação de sistemas de automação e IA aplicada</li><li>Microsserviços e APIs de baixa latência com FastAPI, streaming de logs e monitoramento em tempo real</li><li>Workflows autônomos com LLMs usando LangGraph</li><li>Pipelines de dados em arquitetura medallion no GCP (GCS/BigQuery)</li><li>Otimizações de arquitetura e FinOps</li></ul>
    <h3>Desenvolvedor de Software · Freelancer</h3><p><i>2024 — 2025</i></p>
    <ul><li>Sistemas completos em Node.js/TypeScript com NestJS e em Python com Django e Flask</li><li>CI/CD no GitLab com testes automatizados e validação de cobertura</li></ul>
+   <h3>Bootcamp Java com IA · DIO · Itaú</h3><p><i>2026</i></p>
+   <p>Java, Spring Boot e IA aplicada. Projeto final: o Claudinho.</p>
+   <h3>CS50 (online) · Harvard</h3><p><i>2025</i></p>
+   <ul><li>CS50x: Introduction to Computer Science</li><li>CS50W: Web Programming with Python and JavaScript</li><li>CS50P: Introduction to Programming with Python</li></ul>
    <h3>Tecnólogo em ADS · FIAP</h3><p><i>2019 — 2020</i></p>
    <p>Java, C#, UML, padrões de projeto e metodologias ágeis.</p></div>`}),
  curriculo:()=>({t:'Currículo.pdf',i:I.pdf,w:440,h:300,mb:false,html:`<div class="xp-pad">
